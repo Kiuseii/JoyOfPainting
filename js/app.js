@@ -326,7 +326,7 @@ class JopApp {
             
             if (this.currentPaintData) {
                 // Preview paint file
-                canvas = JopConverter.paintToImage(this.currentPaintData, 8);
+                canvas = JopConverter.paintToImage(this.currentPaintData, this.getPreviewScale(this.currentPaintData.canvasType));
                 this.updatePreviewInfo(this.currentPaintData);
             } else if (this.currentImage) {
                 // Preview image as paint
@@ -339,7 +339,7 @@ class JopApp {
                 const tempPaintData = JopConverter.imageToPaint(this.currentImage, canvasType, title, author);
                 tempPaintData.generation = generation;
                 tempPaintData.version = version;
-                canvas = JopConverter.paintToImage(tempPaintData, 8);
+                canvas = JopConverter.paintToImage(tempPaintData, this.getPreviewScale(canvasType));
                 this.updatePreviewInfo(tempPaintData);
             }
             
@@ -354,6 +354,12 @@ class JopApp {
         } catch (error) {
             this.showError(`Preview error: ${error.message}`);
         }
+    }
+
+    // Keep the preview at 256px max so 64x64 canvases fit next to the info panel
+    getPreviewScale(canvasType) {
+        const canvasInfo = JopConverter.CANVAS_TYPES[canvasType];
+        return canvasInfo ? Math.min(8, Math.floor(256 / Math.max(canvasInfo.width, canvasInfo.height))) : 1;
     }
 
     updatePreviewInfo(paintData) {

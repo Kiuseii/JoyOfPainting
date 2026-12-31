@@ -6,7 +6,7 @@ Available by [bondarenkoartur.github.io/JoyOfPainting](https://bondarenkoartur.g
 ## Features
 
 - **Import/Export**: Convert between .paint files and standard image formats (PNG, JPG)
-- **Canvas Types**: Support for Small (16x16), Large (32x32), Long (32x16), and Tall (16x32) canvases
+- **Canvas Types**: All 10 canvas sizes of the mod, from 16x16 to 64x64
 - **NBT Editing**: Edit painting metadata (title, author, name, generation, version) directly in the browser
 - **Multi-Canvas Support**: Split large images across multiple canvases for higher resolution artwork with visual grid preview
 - **Preview**: Real-time preview of conversions with painting information
@@ -62,12 +62,20 @@ The tool allows editing of these .paint file fields:
 
 ### Canvas Types
 
-| Type | Dimensions | Best For |
-|------|------------|----------|
-| Small | 16x16 | Icons, simple art |
-| Large | 32x32 | Detailed square art |
-| Long | 32x16 | Landscape/banner art |
-| Tall | 16x32 | Portrait/vertical art |
+| Id (`ct`) | Type | Dimensions |
+|----|------|------------|
+| 0 | Small | 16x16 |
+| 1 | Large | 32x32 |
+| 2 | Long | 32x16 |
+| 3 | Tall | 16x32 |
+| 4 | Extra Large | 48x48 |
+| 5 | Extra Extra Large | 64x64 |
+| 6 | Extra Long | 48x32 |
+| 7 | Extra Extra Long | 64x48 |
+| 8 | Extra Tall | 32x48 |
+| 9 | Extra Extra Tall | 48x64 |
+
+Sizes above 32x32 require a mod version with the extra canvases.
 
 ### NBT Structure
 

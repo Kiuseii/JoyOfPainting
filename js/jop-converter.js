@@ -1,10 +1,17 @@
 // Joy of Painting Converter
 class JopConverter {
+    // Ids match the CanvasType enum of the mod
     static CANVAS_TYPES = {
         0: { name: 'Small', width: 16, height: 16 },
         1: { name: 'Large', width: 32, height: 32 },
         2: { name: 'Long', width: 32, height: 16 },
-        3: { name: 'Tall', width: 16, height: 32 }
+        3: { name: 'Tall', width: 16, height: 32 },
+        4: { name: 'Extra Large', width: 48, height: 48 },
+        5: { name: 'Extra Extra Large', width: 64, height: 64 },
+        6: { name: 'Extra Long', width: 48, height: 32 },
+        7: { name: 'Extra Extra Long', width: 64, height: 48 },
+        8: { name: 'Extra Tall', width: 32, height: 48 },
+        9: { name: 'Extra Extra Tall', width: 48, height: 64 }
     };
 
     static ROOT_UUID = "d1ebe29f-f4e9-4572-83cd-8b2cdbfc2420";
@@ -236,7 +243,9 @@ class JopConverter {
                 );
                 
                 // Convert to paint data
-                const sectionTitle = title ? `${title}_${row + 1}_${col + 1}` : '';
+                // The mod cuts titles at 16 characters: shorten the base so the position stays visible
+                const suffix = `_${row + 1}_${col + 1}`;
+                const sectionTitle = title ? `${title.slice(0, 16 - suffix.length)}${suffix}` : '';
                 const paintData = this.imageToPaint(sectionCanvas, canvasType, sectionTitle, author);
                 paintData.generation = generation;
                 paintData.version = version;
