@@ -1,4 +1,4 @@
-> This fork is updated to work only with Delta custom for of Joy of Painting, no use asking for a merge to handle the new painting size since they don't have the same ID
+> This fork is updated to work only with Delta custom fork of Joy of Painting, no use asking for a merge to handle the new painting size of the official mod since they don't have the same ID
 
 # Joy of Painting Web Converter
 
