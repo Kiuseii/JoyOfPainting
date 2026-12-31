@@ -267,7 +267,8 @@ class NBTWriter {
 
     writeCompound(compound) {
         for (const [name, value] of Object.entries(compound)) {
-            const type = this.inferTagType(value);
+            // The mod requires "v" to be an int tag, otherwise it resets it to 1 on signed paintings
+            const type = (name === 'v' || name === 'generation') ? 3 : this.inferTagType(value);
             this.writeTag(type, name, value);
         }
         this.writeByte(0); // TAG_End
