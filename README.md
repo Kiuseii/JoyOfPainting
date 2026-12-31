@@ -1,3 +1,5 @@
+> This fork is updated to work only with Delta custom for of Joy of Painting, no use asking for a merge to handle the new painting size since they don't have the same ID
+
 # Joy of Painting Web Converter
 
 A web-based tool for converting images to and from the .paint format used by the "Joy of Painting" Minecraft mod.  
